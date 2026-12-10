@@ -1,6 +1,6 @@
 name: Release
 
-# Publishes to npm whenever a v* tag is pushed, via npm TRUSTED PUBLISHING
+# Publishes to npm and creates the GitHub Release whenever a v* tag is pushed, via npm TRUSTED PUBLISHING
 # (OIDC) — no NPM_TOKEN secret involved. The one-time setup lives on npmjs.com:
 # package timelinr-ts -> Settings -> Trusted Publishers -> GitHub
 # repository timelinr-ts, workflow file "release.yml". The id-token
@@ -24,7 +24,7 @@ jobs:
   publish:
     runs-on: ubuntu-latest
     permissions:
-      contents: read
+      contents: write # create the GitHub Release
       id-token: write # npm provenance
     steps:
       - uses: actions/checkout@v7
@@ -34,3 +34,16 @@ jobs:
           registry-url: https://registry.npmjs.org
       - run: npm ci
       - run: npm publish --provenance
+      # Runs only after a successful publish, so a GitHub Release never
+      # advertises a version that is not on npm. Skips if the release already
+      # exists (e.g. created by hand), so re-running the job is safe.
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Release $TAG already exists; skipping."
+          else
+            gh release create "$TAG" --verify-tag --title "$TAG" --generate-notes
+          fi

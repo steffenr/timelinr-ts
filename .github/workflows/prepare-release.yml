@@ -7,7 +7,8 @@ name: Prepare release
 #      package.json + package-lock.json
 #   3. commits "chore(release): X", creates an annotated tag vX and pushes both
 # The tag push then triggers release.yml, which publishes to npm via trusted
-# publishing (OIDC). CHANGELOG.md is still maintained by hand.
+# publishing (OIDC) and creates the GitHub Release with auto-generated notes.
+# CHANGELOG.md is still maintained by hand.
 #
 # Requires a repository secret RELEASE_PAT: a Personal Access Token (classic or
 # fine-grained with Contents: Read & write) whose owner may push to develop. A
