@@ -11,8 +11,49 @@ const pages = readdirSync(dir, { recursive: true }).filter(name => name.endsWith
 const links = new Map([entry, ...pages].map(file => [file, []]));
 const errors = [];
 
+// Drop fenced code blocks and HTML comments so example links and headings
+// aren't checked. Line-based state machine rather than a regex replace: a
+// one-pass removal of a multi-character pattern can leave a new `<!--`
+// behind at the seam (CodeQL: incomplete multi-character sanitization).
 function markdown(file) {
-  return readFileSync(file, 'utf8').replace(/^ *(```|~~~).*?^ *\1[ \t]*\r?$/gms, '').replace(/<!--.*?-->/gs, '');
+  const kept = [];
+  let fence = '';
+  let inComment = false;
+  for (const line of readFileSync(file, 'utf8').split('\n')) {
+    const marker = /^ *(```|~~~)/.exec(line);
+    if (marker) {
+      if (!fence) fence = marker[1];
+      else if (fence === marker[1]) fence = '';
+      continue;
+    }
+    if (fence) continue;
+
+    let rest = line;
+    let visible = '';
+    while (rest) {
+      if (inComment) {
+        const end = rest.indexOf('-->');
+        if (end === -1) {
+          rest = '';
+        } else {
+          rest = rest.slice(end + 3);
+          inComment = false;
+        }
+      } else {
+        const start = rest.indexOf('<!--');
+        if (start === -1) {
+          visible += rest;
+          rest = '';
+        } else {
+          visible += rest.slice(0, start);
+          rest = rest.slice(start + 4);
+          inComment = true;
+        }
+      }
+    }
+    kept.push(visible);
+  }
+  return kept.join('\n');
 }
 
 // shortcut: GitHub-style ATX headings and inline links, extend if knowledge pages adopt other Markdown forms.
