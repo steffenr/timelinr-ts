@@ -292,12 +292,15 @@ to match.
 ```sh
 npm install
 npm run dev             # examples at http://localhost:5173/examples/, live TS transform
-npm test                # vitest
+npm test                # vitest + the knowledge link check
 npm run typecheck       # tsc --noEmit
+npm run check:knowledge # AGENTS.md and docs/knowledge links
 npm run build           # dist/timelinr.element.js + .css (minified) + .d.ts, and examples/*/main.js
 npm run build:lib       # just the library
 npm run build:examples  # just the examples' compiled JS/CSS
 ```
+
+Contributor guidance lives in [`AGENTS.md`](AGENTS.md), with detailed topic guides under [`docs/knowledge/`](docs/knowledge/).
 
 Examples live in [`examples/`](examples/), one per variant:
 
