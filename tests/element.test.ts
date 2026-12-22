@@ -137,7 +137,7 @@ describe('attribute contract through the constructor', () => {
     const t = new Timelinr(root);
     vi.advanceTimersByTime(4000);
     expect(t.index).toBe(1);
-    // #onKeydown bails unless focus is inside the root — see AGENTS.md.
+    // #onKeydown bails unless focus is inside the root — see docs/knowledge/architecture.md.
     root.querySelector<HTMLElement>('[data-timelinr-dates] a')!.focus();
     window.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight' }));
     expect(t.index).toBe(2);
