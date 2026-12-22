@@ -1347,8 +1347,8 @@ timelinr-slider:is([data-timelinr-variant='list'], [data-timelinr-variant='list-
       block declares — the medallion is a grid item centred in it and the rail
       line is a background anchored to the edge of it, so there is no
       hand-tuned offset that can drift away from the disc (the mistake this
-      variant's sibling shipped once already; see AGENTS.md's alignment
-      lesson).
+      variant's sibling shipped once already; see the alignment lesson in
+      docs/knowledge/testing.md).
 
    2. TWO grid rows per entry, `2i + 1` for the year and `2i + 2` for the
       title and body, because "year above its text" stacks two elements that
@@ -1382,8 +1382,9 @@ timelinr-slider:is([data-timelinr-variant='list'], [data-timelinr-variant='list-
    the entry spans, the order of the two tracks inside the year link, and
    which edge the text and the rail line anchor to — none of which is
    expressible as arithmetic on --tl-i however the value is written. Parity
-   is safe where an index would not be: AGENTS.md forbids deriving an INDEX
-   from sibling position, but this asks only "same side as my neighbours or
+   is safe where an index would not be: the DOM contract in
+   docs/knowledge/architecture.md forbids deriving an INDEX from sibling
+   position, but this asks only "same side as my neighbours or
    the other one", and the markup contract (both `ul`s hold the same number
    of `li`s in the same order) already guarantees the two sides agree. --tl-i
    keeps its real job here — which row an entry occupies.
