@@ -12,6 +12,9 @@
     "skipLibCheck": true,
     "isolatedModules": true,
     "verbatimModuleSyntax": true,
+    "paths": {
+      "timelinr-element": ["../src/element.ts"]
+    },
     "types": ["vite/client"]
   },
   "include": ["src"]
